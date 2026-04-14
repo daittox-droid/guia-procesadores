@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia de Procesadores | Guía Técnica</title>
+    <style>
+        :root { --primary: #2c3e50; --secondary: #3498db; --accent: #e74c3c; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.7; color: #333; max-width: 1100px; margin: 0 auto; padding: 20px; background-color: var(--bg); }
+        header { background: linear-gradient(135deg, var(--primary), #4ca1af); color: #fff; padding: 3rem 1rem; text-align: center; border-radius: 12px; margin-bottom: 30px; }
+        section { background: #fff; margin-bottom: 30px; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); border-left: 5px solid var(--secondary); padding-left: 15px; margin-top: 0; }
+        h3 { color: var(--secondary); margin-top: 25px; }
+        .grid-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 20px 0; }
+        .video-card { background: #000; border-radius: 10px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0; }
+        .video-card iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .info-box { background: #eaf2f8; padding: 15px; border-radius: 8px; border-left: 4px solid var(--secondary); margin: 15px 0; }
+        .img-container { text-align: center; border: 1px solid #ddd; padding: 10px; border-radius: 10px; }
+        img { max-width: 100%; height: auto; border-radius: 5px; }
+        .tag { display: inline-block; background: var(--secondary); color: white; padding: 2px 10px; border-radius: 15px; font-size: 0.8rem; margin-right: 5px; }
+        footer { text-align: center; padding: 40px; color: #7f8c8d; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arquitectura y Funcionamiento de la CPU</h1>
+    <p>Desde los transistores hasta la Inteligencia Artificial</p>
+</header>
+
+<section id="que-es">
+    <h2>1. ¿Qué es realmente un Procesador?</h2>
+    <p>El procesador o <strong>CPU</strong> (Central Processing Unit) es un circuito integrado complejo formado por millones, y hoy en día miles de millones, de <strong>transistores</strong>. Su función es actuar como el cerebro, coordinando todos los componentes de la computadora.</p>
+    
+    <div class="info-box">
+        <strong>Dato Técnico:</strong> La potencia de un procesador no solo depende de sus "Gigahercios" (velocidad), sino también de su <strong>IPC</strong> (Instrucciones por Ciclo), que define cuántas tareas completa en cada pulsación de su reloj interno.
+    </div>
+</section>
+
+<section id="funcionamiento">
+    <h2>2. ¿Cómo funciona? El Ciclo de Instrucción</h2>
+    <p>Cada acción que realizas (mover el mouse, abrir un juego) pasa por cuatro etapas constantes:</p>
+    <ul>
+        <li><strong>Fetch (Buscar):</strong> El procesador busca la instrucción en la memoria RAM.</li>
+        <li><strong>Decode (Decodificar):</strong> Se traduce la instrucción a lenguaje binario (ceros y unos).</li>
+        <li><strong>Execute (Ejecutar):</strong> La Unidad Aritmético Lógica (ALU) realiza el cálculo.</li>
+        <li><strong>Writeback (Escribir):</strong> Se guarda el resultado de vuelta en la memoria o los registros.</li>
+    </ul>
+
+    <div class="grid-media">
+        <div class="img-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/CPU_block_diagram.svg/600px-CPU_block_diagram.svg.png" alt="Diagrama de bloques CPU">
+            <p><em>Esquema de la Unidad de Control y la ALU</em></p>
+        </div>
+        <div class="img-container">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=500" alt="Placa base">
+            <p><em>Circuitería moderna y pistas de datos</em></p>
+        </div>
+    </div>
+</section>
+
+<section id="multinucleo">
+    <h2>3. Núcleos, Hilos y Caché</h2>
+    <h3>Núcleos Físicos vs. Hilos (Threads)</h3>
+    <p>Un <strong>núcleo</strong> es un procesador real independiente. El <strong>Multithreading</strong> (o Hyper-Threading) permite que un solo núcleo gestione dos procesos a la vez, optimizando los tiempos de espera.</p>
+    
+    <h3>La Jerarquía de Memoria (Caché L1, L2, L3)</h3>
+    <p>La RAM es lenta para la velocidad de la CPU. Por eso existen las memorias caché:</p>
+    <ul>
+        <li><strong>L1:</strong> Mini-memoria dentro de cada núcleo (extremadamente rápida).</li>
+        <li><strong>L2:</strong> Intermedia, usualmente por cada núcleo.</li>
+        <li><strong>L3:</strong> Una "piscina" de memoria compartida por todos los núcleos.</li>
+    </ul>
+</section>
+
+<section id="multimedia">
+    <h2>4. Recursos Audiovisuales</h2>
+    <div class="grid-media">
+        <div class="video-card">
+           <iframe width="560" height="315" src="https://www.youtube.com/embed/G7MxRqDmXR8?si=RFZ2gIGof7nSHvh_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-card">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/-ZTekGoR8uQ?si=KI38k4dRUlJMhw9g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<section id="futuro">
+    <h2>5. Tendencias Actuales</h2>
+    <p>Hoy en día, los procesadores están evolucionando hacia:</p>
+    <p>
+        <span class="tag">Litografía de 3nm</span> 
+        <span class="tag">Arquitectura ARM</span> 
+        <span class="tag">NPU (IA integrada)</span>
+    </p>
+    <p>Las nuevas CPUs incluyen unidades de procesamiento neuronal (NPU) diseñadas específicamente para tareas de Inteligencia Artificial, liberando a los núcleos principales de esa carga.</p>
+</section>
+
+<footer>
+    <p>Desarrollado para el aprendizaje de Arquitectura de Computadoras &bull; 2026</p>
+</footer>
+
+</body>
+</html>
